@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b"><title>陈彦恩 · Yan’en Chen — 短视频作品集</title>
+<meta name="description" content="陈彦恩的短视频作品集。时装变奏、生活实演和节日小品。">
+<link rel="preload" href="avatar.png" as="image">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="star.svg">
+<script defer src="trends.js"></script><script defer src="main.js"></script><script defer src="three.min.js"></script><script defer src="studio.js"></script></head>
+<body>
+<main>
+<section id="top" class="hero">
+<nav aria-label="主导航"><a href="#about">关于我</a><a href="#craft">创作方向</a><a href="#projects">作品集</a><a href="#insights">数据复盘</a></nav>
+<h1 aria-label="Hi, I’m Yan’en"><svg viewBox="0 0 1440 223" aria-hidden="true"><defs><linearGradient id="ink" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#727985"/><stop offset="1" stop-color="#bfced6"/></linearGradient></defs><text textLength="1415" lengthAdjust="spacingAndGlyphs" x="12" y="171" fill="url(#ink)" stroke="url(#ink)" stroke-width="6">HI, I'M YAN'EN</text></svg></h1>
+<div class="face" aria-hidden="true"><img alt="" src="avatar.png" draggable="false"><i></i></div>
+<div class="heroFoot"><div><strong>陈彦恩</strong><p class="role">TK 内容运营</p><p class="duties">负责 TK 短视频编导、<wbr>内容策划、<wbr>拍摄剪辑与 <span style="white-space:nowrap">AIGC 制作</span></p></div>
+<button data-film="7" class="cta"><span>▶</span> 播放代表作</button></div>
+</section>
+<section class="marquee" aria-label="流动影像画廊"><div class="track"></div><div class="track"></div><button class="motion" aria-label="暂停动效" title="暂停动效">Ⅱ</button></section>
+<section id="about"><div class="decor" aria-hidden="true"><i>☾</i><i>✦</i><i>☺</i><i>➤</i></div>
+<div class="inner"><h2>ABOUT ME</h2><p class="reveal">我是陈彦恩，做短视频剪辑。<br>我喜欢在日常动作里找转场。伞面掠过镜头，<br class="wide">下一套穿搭就出现了。拍一件家居好物，<br class="wide">我会把最有说服力的那一步留给特写。</p>
+<a class="cta" href="#projects">看我的作品 <span>↘</span></a></div></section>
+<section id="craft"><h2>SERVICES</h2>
+<div class="skills">
+<a href="#p1"><b>01</b><div><h3>服装换色与变装</h3><p>用雨伞、气球和开门动作衔接不同造型，让同款服装的颜色变化一眼可见。</p></div></a>
+<a href="#p1"><b>02</b><div><h3>音乐卡点</h3><p>让步伐和转身落在节拍上，穿插全身造型与面料细节。</p></div></a>
+<a href="#p2"><b>03</b><div><h3>家居产品演示</h3><p>从浴室一角到玄关收纳，用安装、摆放和实际使用串起产品功能。</p></div></a>
+<a href="#p3"><b>04</b><div><h3>场景短片</h3><p>把配饰放进人群和节日氛围里，借人物互动带出设计细节。</p></div></a>
+<a href="#insights"><b>05</b><div><h3>内容数据复盘</h3><p>分别查看各阶段的趋势变化，把需要回看内容的时间点找出来。</p></div></a>
+</div></section>
+<section id="projects"><h2>PROJECTS</h2><div class="stack"></div></section>
+<section id="insights"><h2>INSIGHTS</h2><p>店铺趋势复盘</p><div id="charts"></div><small>数据来自 4 份店铺报表，金额按原币种展示。店名、账号和日期已隐藏，圆点代表已遮盖的数字。</small></section>
+</main>
+<footer><span>© 陈彦恩　作品仅供展示</span><a href="#top">回到顶部 ↑</a></footer>
+<dialog aria-label="作品放映"><div class="bar"><div><strong id="caption"></strong><small id="meta"></small></div><button id="close" aria-label="关闭播放器">×</button></div>
+<div id="screen"></div><div class="bar"><button id="prev" aria-label="上一条">←</button><small id="credit">© 陈彦恩　请勿转载</small><button id="next" aria-label="下一条">→</button></div></dialog>
+<dialog id="proofbox" aria-labelledby="proofTitle">
+  <div class="bar"><div><strong id="proofTitle">店铺后台截图</strong><small id="proofNum" aria-live="polite"></small></div><button id="proofClose" aria-label="关闭截图">×</button></div>
+  <div id="proofStage"><button id="proofView" aria-label="放大截图"><img id="proofImg" alt="" draggable="false"></button></div>
+  <div class="bar"><button id="proofBack" aria-label="上一张截图">←</button><button id="proofZoom">放大查看</button><button id="proofForward" aria-label="下一张截图">→</button></div>
+</dialog>
+</body></html>
