@@ -102,7 +102,7 @@ const imageWatch=new IntersectionObserver(entries=>{
    if(!el.classList.contains('marquee'))imageWatch.unobserve(el)
   }
  }
-},{rootMargin:'180px 0px'});
+},{rootMargin:'-2px 0px'});
 for(const el of $$('.project,.marquee'))imageWatch.observe(el);
 const portrait=$('.face img');
 const markReady=()=>portrait.closest('.face').classList.add('ready');
@@ -142,7 +142,7 @@ if(!compact){
  const enable3D=()=>{
   if(pause||document.hidden||modal.open||proofBox.open||window.THREE)return;
   const load=document.createElement('script');load.src='three.min.js';load.fetchPriority='low';
-  load.onload=()=>{const studio=document.createElement('script');studio.src='studio.js?v=1228b';document.head.append(studio)};
+  load.onload=()=>{const studio=document.createElement('script');studio.src='studio.js?v=1228c';document.head.append(studio)};
   document.head.append(load)
  };
  window.addEventListener('load',()=>setTimeout(enable3D,650),{once:true})
