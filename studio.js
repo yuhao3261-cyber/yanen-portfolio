@@ -69,8 +69,8 @@ function build(tex){
  face.insertBefore(portrait.domElement,face.lastElementChild);face.firstElementChild.hidden=true;face.firstElementChild.style.display='none';
  portrait.domElement.addEventListener('webglcontextlost',()=>{ready=false;face.firstElementChild.style.display='';face.firstElementChild.hidden=false;portrait.domElement.style.display='none'})
 }
-if(location.protocol!=='file:'){new T.TextureLoader().load('avatar.png',build)}
-else{const s=document.createElement('script');s.src='local-texture.js';s.onload=()=>{new T.TextureLoader().load(window.localTexture,build);delete window.localTexture};document.head.append(s)}
+if(location.protocol!=='file:'){new T.TextureLoader().load(portraitImage(),build)}
+function portraitImage(){return document.querySelector('.face img').currentSrc||'portrait.webp'}
 window.drawStudio=(t,x,y)=>{if(aboutShown)render(t);if(shown)drawFace(t,x,y)};
 addEventListener('resize',()=>{resize();render(0)})
 })();
