@@ -1,17 +1,65 @@
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const works=[
- ['街头棒球帽',15,41],['浴室转角架',15,41],['圣诞礼盒',9,58],['地板清洁实测',15,34],['透明挂钩',15,44],['床铺除尘',15,46],['玄关收纳',15,52],
+ ['世界杯周边',15,41],['浴室转角架',15,41],['饰品',9,58],['地板清洁实测',15,34],['透明挂钩',15,44],['床铺除尘',15,46],['玄关收纳',15,52],
  ['雨天公交站',12,39],['印花卡点',15,36],['猫眼换装',15,33],['门前变奏',15,33]
 ];
-const sets=[['时装变奏','换装与节拍',[7,9,8,10]],['家居实演','安装与使用',[1,4,6,3,5]],['街头与节日','配饰与礼物',[0,2]]];
-const order=sets.flatMap(s=>s[2]),pad=v=>String(v).padStart(2,'0');
-const still=id=>'<img loading="lazy" decoding="async" draggable="false" alt="" data-src="lite/'+id+'.webp?v=1229w" style="--y:'+works[id][2]+'%">';
-const film=id=>'<button class="film" data-film="'+id+'">'+still(id)+'<strong>'+works[id][0]+'<small>▶　00:'+pad(works[id][1])+'</small></strong></button>';
-$('.stack').innerHTML=sets.map(([title,sub,ids],i)=>'<article class="project" id="p'+(i+1)+'" style="--n:'+i+';--count:'+ids.length+'"><div class="head"><b>0'+(i+1)+'</b><div><h3>'+title+'</h3><p>'+sub+'　/　'+ids.length+' 支</p></div><button data-film="'+ids[0]+'">播放本组 ↗</button></div><div class="films">'+ids.map(film).join('')+'</div></article>').join('');
+// Portfolio sections follow the owner's editorial grouping. Keep source labels in the footage.
+const collections=[
+ {key:'live',label:'实拍',theme:'家居与饰品',ids:[1,2,6,4,3,5],covers:[2,1,6],
+  description:'家居收纳、清洁演示和饰品开箱特写。'},
+ {key:'ai',label:'AI',theme:'时装与世界杯周边',ids:[7,0,9,8,10],covers:[7,0,8],
+  description:'雨伞转场、猫眼换装和球迷的棒球帽穿搭。'}
+];
+const byFilm=new Map(collections.flatMap(set=>set.ids.map(id=>[id,set])));
+const pad=v=>String(v).padStart(2,'0');
+const still=(id,kind='lite')=>'<img loading="lazy" decoding="async" draggable="false" alt="" data-src="'+kind+'/'+id+'.webp?v=1229w" style="--y:'+works[id][2]+'%">';
+const iconPlay='<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M6 3.7v12.6L16.5 10z" fill="currentColor"/></svg>';
+const iconGo='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6h13v13M18 6 5 19"/></svg>';
+function gateway(set){
+ return `<a class="gateway gateway-${set.key}" href="#${set.key}" aria-label="查看${set.label}作品，共${set.ids.length}条">
+   <div class="gatewayArt">
+    <div class="gatewayTitle"><h3>${set.label}</h3><span>${set.theme}</span></div>
+    <div class="contactPrints" aria-hidden="true">${set.covers.map(id=>still(id)).join('')}</div>
+    <div class="gatewayAction"><i>${iconGo}</i>查看 ${set.ids.length} 条作品</div>
+   </div>
+   <p>${set.description}</p>
+ </a>`
+}
+function film(id){
+ const [title,duration]=works[id];
+ return `<button class="film" data-film="${id}" aria-label="播放${byFilm.get(id).label}作品：${title}，${duration}秒">
+   <span class="poster">${still(id)}<i>${iconPlay}</i><time datetime="PT${duration}S">00:${pad(duration)}</time></span>
+   <strong>${title}</strong>
+ </button>`
+}
+$('.gateways').innerHTML=collections.map(gateway).join('');
+const choices=[{key:'projects',label:'全部',ids:works},...collections];
+$('.workTabs').innerHTML=choices.map(set=>`<a href="#${set.key}" aria-controls="collectionGrid" data-key="${set.key}">${set.label}<small>${pad(set.ids.length)}</small></a>`).join('');
+$('.stack').innerHTML=collections.map(set=>`<article class="project" data-kind="${set.key}" aria-labelledby="title-${set.key}">
+   <div class="head"><h3 id="title-${set.key}">${set.label}<span>${set.theme}</span></h3>
+     <button data-film="${set.ids[0]}" aria-label="连续播放${set.label}作品">${iconPlay} 连续播放</button>
+   </div>
+   <div class="films" style="--count:${set.ids.length}">${set.ids.map(film).join('')}</div>
+ </article>`).join('');
+const tabs=$$('.workTabs a'),panels=$$('.project');
+function syncGallery(){
+ const anchor=location.hash.slice(1);
+ const key=({p1:'ai',p2:'live',p3:'projects'})[anchor]||anchor;
+ if(!choices.some(item=>item.key===key))return;
+ for(const a of tabs){
+  if(a.dataset.key===key)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current')
+ }
+ for(const panel of panels)panel.hidden=key!=='projects'&&panel.dataset.kind!==key;
+}
+tabs[0].setAttribute('aria-current','location');
+syncGallery();
+addEventListener('hashchange',syncGallery);
 $$('.track').forEach((el,i)=>{
- const ids=i?[1,6,5,3,4,2]:[8,7,0,9,10];
- el.innerHTML=ids.concat(ids).map((id,j)=>'<button data-film="'+id+'" '+(j>=ids.length?'aria-hidden="true" tabindex="-1"':'')+'>'+still(id)+'<span>▶　'+works[id][0]+'</span></button>').join('');
+ const set=collections[1-i],ids=set.ids;
+ el.setAttribute('aria-label',set.label+'作品预览');
+ el.innerHTML=ids.concat(ids).map((id,j)=>'<button data-film="'+id+'" '+(j>=ids.length?'aria-hidden="true" tabindex="-1"':'')+'>'+still(id)+'<span><small>'+set.label+'</small>'+works[id][0]+'</span></button>').join('');
 });
 // One row per source panel, in the same order as the original chart traces.
 // Values and changes are transcribed from the dashboard, never inferred from the curves.
@@ -54,7 +102,7 @@ $('#charts').innerHTML=reports.map((r,k)=>{
  </article>`
 }).join('');
 const modal=$('dialog'),stage=$('#screen');
-let group=order,index=0,playingSeries=false;
+let group=collections[0].ids,index=0,playingSeries=false;
 const proofBox=$('#proofbox'),proofStage=$('#proofStage'),proofImg=$('#proofImg'),proofView=$('#proofView');
 let report=0,zoom=false,origin=null,triggerProof;
 function setZoom(on){
@@ -110,14 +158,14 @@ function unload(){releaseFilm(stage)}
 function play(i){
  unload();index=(i+group.length)%group.length;
  let id=group[index];
- $('#caption').textContent=works[id][0];$('#meta').textContent=sets.find(s=>s[2].includes(id))[0]+'　'+pad(index+1)+' / '+pad(group.length);
+ $('#caption').textContent=works[id][0];$('#meta').textContent=byFilm.get(id).label+'　'+pad(index+1)+' / '+pad(group.length);
  mountFilm(stage,id,'lite/'+id+'.webp?v=1229w',()=>{if(playingSeries&&index+1<group.length)play(index+1)})
 }
 document.addEventListener('click',e=>{
  let trigger=e.target.closest('[data-film]');if(!trigger)return;
  const id=Number(trigger.dataset.film);
  playingSeries=!!trigger.closest('.head');
- group=playingSeries?sets.find(s=>s[2].includes(id))[2]:order;
+ group=byFilm.get(id).ids;
  document.body.classList.add('lock');modal.showModal();play(group.indexOf(id));
 });
 $('#close').onclick=()=>modal.close();$('#next').onclick=()=>play(index+1);$('#prev').onclick=()=>play(index-1);
@@ -127,7 +175,7 @@ modal.onkeydown=e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight'
 let sw;
 stage.addEventListener('touchstart',e=>{const p=e.touches[0];sw=e.touches.length===1&&p.clientY<stage.getBoundingClientRect().bottom-75?p:null},{passive:true});
 stage.addEventListener('touchend',e=>{if(!sw)return;let t=e.changedTouches[0],dx=t.clientX-sw.clientX,dy=t.clientY-sw.clientY;sw=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6){if(e.cancelable)e.preventDefault();play(index+(dx<0?1:-1))}},{passive:false});
-for(let ev of ['dragstart','contextmenu'])document.addEventListener(ev,e=>{if(e.target.closest('#screen,.film,.track,.face'))e.preventDefault()});
+for(let ev of ['dragstart','contextmenu'])document.addEventListener(ev,e=>{if(e.target.closest('#screen,.film,.track,.face,.gateway'))e.preventDefault()});
 const compact=matchMedia('(pointer:coarse), (max-width:900px)').matches||navigator.connection?.saveData;
 const imageWatch=new IntersectionObserver(entries=>{
  for(const entry of entries){
@@ -139,7 +187,7 @@ const imageWatch=new IntersectionObserver(entries=>{
   }
  }
 },{rootMargin:'-2px 0px'});
-for(const el of $$('.project,.marquee'))imageWatch.observe(el);
+for(const el of $$('.project,.marquee,.gateway'))imageWatch.observe(el);
 const portrait=$('.face img');
 const markReady=()=>portrait.closest('.face').classList.add('ready');
 if(portrait.complete&&portrait.naturalWidth)markReady();else portrait.onload=markReady;
