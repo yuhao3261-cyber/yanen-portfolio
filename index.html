@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0b"><title>陈彦恩 · TK内容运营编导</title>
-<meta name="description" content="陈彦恩 · TK内容运营编导。家居、饰品、时装与世界杯周边作品及店铺经营数据。">
+<meta name="description" content="陈彦恩 · TK内容运营编导。家居、饰品、时装与世界杯周边作品，账号 GMV、主页及店铺经营数据。">
 <link rel="preload" href="face.webp" as="image" media="(max-width: 900px)"><link rel="preload" href="portrait.webp" as="image" media="(min-width: 901px)">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.ttf) format("truetype");font-display:swap}
@@ -165,8 +165,6 @@ dialog::backdrop{background:#040405ed;backdrop-filter:blur(18px)}.bar{padding:0 
 
 /* The title and totals remain legible before opening the source report. */
 #insights{padding:6vw var(--gap) 9vw;text-align:center}
-#insights>p{font-size:clamp(19px,1.8vw,32px);margin:1.2em 0 .25em;letter-spacing:.04em}
-#insights>small{color:#aaa9b5;font-size:clamp(13px,1vw,16px)}
 #charts{margin:clamp(28px,3.6vw,58px) auto 0;max-width:1380px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,1.8vw,32px)}
 .graph{
  --sales:#72dcd7;--pieces:#bb97ff;--pad:clamp(20px,2.35vw,38px);
@@ -234,7 +232,6 @@ dialog::backdrop{background:#040405ed;backdrop-filter:blur(18px)}.bar{padding:0 
 /* On a phone the wide source image is small. List its values at text size, too. */
 #proofReadout{display:none}
 .reportBar h3{display:flex;align-items:baseline;gap:10px}
-.reportBar small{font:500 .83em/1.3 Arial,sans-serif;color:#a8a6b3;letter-spacing:.06em}
 @media (max-width:760px) and (orientation:portrait){
  #proofbox[open]{display:flex;flex-direction:column;justify-content:center;gap:0;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
  #proofbox .bar{min-height:62px;flex:none}
@@ -311,7 +308,7 @@ dialog::backdrop{background:#040405ed;backdrop-filter:blur(18px)}.bar{padding:0 
 .head button{display:flex;align-items:center;gap:7px;min-height:44px;color:#e1cdff;font-size:clamp(13px,1.08vw,17px);white-space:nowrap}
 .head button svg{width:1.12em;transition:transform .25s}
 .head button:hover svg{transform:scale(1.28)}
-.films{display:grid;gap:clamp(12px,1.25vw,24px);grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+.films{display:grid;gap:clamp(12px,1.25vw,24px);grid-template-columns:repeat(5,minmax(0,1fr))}
 .film{display:block;min-width:0;text-align:left}
 .poster{display:block;position:relative;overflow:hidden;aspect-ratio:9/14;border-radius:clamp(12px,1.3vw,20px);background:#1b1a1f;isolation:isolate}
 .poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y);transition:transform .52s cubic-bezier(.19,1,.22,1)}
@@ -376,12 +373,190 @@ dialog::backdrop{background:#040405ed;backdrop-filter:blur(18px)}.bar{padding:0 
  .project:not([hidden]) .films{animation:openFilms .29s ease-out}
  @keyframes openFilms{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:none}}
 }
+
+/* A single wide feature for the live shoot, followed by the ten-film collection. */
+.gateway-live .gatewayArt{--hue:#ffead0;--edge:#895342;--base:#241817}
+.gateway-live .contactPrints img{object-position:50% 49%}
+.gateway-live .contactPrints img:last-child{top:5%;transform:rotate(3deg) translateX(1%);width:36%}
+.feature{isolation:isolate;width:100%;position:relative;overflow:hidden;border-radius:clamp(18px,2vw,34px);background:linear-gradient(109deg,#261919 3%,#3a221a 48%,#140c0f);height:clamp(224px,25vw,390px);color:#ffead3}
+.featureShot{position:absolute;z-index:-1;inset:0 0 0 30%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 40%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.featureShot img{width:100%;height:100%;object-fit:cover;object-position:center 51.5%;transition:transform .75s cubic-bezier(.19,1,.22,1)}
+.featureShot:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#15080540,transparent 47%)}
+.featureInfo{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:5.6%;height:100%}
+.featureInfo>span:first-child{color:#edd2b3;font-size:clamp(14px,1.19vw,20px);letter-spacing:.1em}
+.feature .featureInfo strong{font-size:clamp(42px,5.2vw,84px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin:.12em 0 .58em}
+.featurePlay{display:inline-flex;align-items:center;gap:10px;font-size:clamp(14px,1.2vw,19px)}
+.featurePlay svg{width:2.35em;height:2.35em;border:1px solid #ffe9cb8c;border-radius:50%;padding:.48em;transition:color .2s,background .2s}
+.featurePlay time{font-size:.86em;opacity:.76}
+@media(hover:hover){
+ .feature:hover .featureShot img{transform:scale(1.05)}
+ .feature:hover strong{color:#fff6eb}
+ .feature:hover .featurePlay svg{background:#fff1de;color:#341c17}
+}
+@media(max-width:760px){
+ .feature{height:clamp(188px,55vw,288px)}
+ .featureShot{left:21%} .featureShot img{object-position:center 49%}
+ .feature .featureInfo strong{font-size:clamp(33px,9vw,48px)}
+ .featurePlay{font-size:13px;gap:7px}
+ .featureInfo>span:first-child{font-size:13px}
+ .featureShot:after{background:linear-gradient(24deg,#17090970 0%,transparent 46%)}
+}
+@media(max-width:500px){.featurePlay time{display:none}}
+#screen~.bar [hidden]{display:none}
+dialog.singlePlayer .bar:last-child{justify-content:center}
+
+/* Data sheets and links to the original reports. */
+#insights{--sheet:1380px;--rule:#ffffff1a;--lavender:#dfccff;--soft:#b6b3bf;--navTop:env(safe-area-inset-top,0px);--jump:clamp(55px,5.3vw,78px)}
+#insights h2{font-size:clamp(46px,8.8vw,142px)}
+.dataNav,.dataSet{max-width:var(--sheet);margin-inline:auto}
+.dataNav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;align-items:stretch;gap:clamp(20px,3.7vw,64px);padding-top:var(--navTop);margin-top:clamp(24px,2.8vw,58px);background:#0a0a0b;border-bottom:1px solid var(--rule)}
+.dataNav a{position:relative;display:flex;align-items:center;justify-content:center;min-height:var(--jump);padding:0 4px;color:#b3afbd;font-size:clamp(16px,1.38vw,22px);white-space:nowrap}
+.dataNav a[aria-current],.dataNav a:hover{color:var(--lavender)}
+.dataNav a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:#cbaaff}
+.dataSet{text-align:left;scroll-margin-top:calc(var(--jump) + var(--navTop));padding-top:clamp(36px,4vw,74px)}
+.dataSet+.dataSet{margin-top:clamp(26px,2.7vw,52px)}
+.dataHeading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.dataHeading h3{font-size:clamp(24px,2.25vw,38px);line-height:1.3;letter-spacing:-.025em}
+.dataHeading small,.dataNote{font-size:clamp(13px,1.02vw,17px);color:var(--soft)}
+.dataNote{margin-top:.62em}
+#profileList,#gmvList,#stores #charts{margin-top:clamp(20px,2.25vw,36px)}
+#gmvList{border-top:1px solid var(--rule)}
+#gmv>.dataStamp{display:block;margin-top:12px;text-align:right}
+.sourceRecord,.profilePair{position:relative;font-variant-numeric:tabular-nums}
+.sourceRecord{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:clamp(4px,1.4vw,24px);border-bottom:1px solid var(--rule);padding-block:clamp(22px,2.05vw,38px);transition:background-color .24s}
+.sourceRecord .openProof,.profilePair .openProof{color:var(--lavender)}
+.dateColumn{display:flex;align-items:center;gap:clamp(14px,1.7vw,32px)}
+.dateColumn h4{margin:0;font-size:clamp(16px,1.48vw,24px);font-weight:500;line-height:1.4}
+.dateColumn .openProof{margin-top:4px}
+.sourceThumb{border:1px solid #ffffff30;object-fit:cover;align-self:center;width:clamp(84px,8.8vw,135px);aspect-ratio:1;border-radius:clamp(11px,1.15vw,18px);background:#1e1e23;transition:transform .32s;pointer-events:none}
+.gmvTable{border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+.gmvTable th,.gmvTable td{white-space:nowrap;font-weight:500;padding:0;text-align:right}
+.gmvTable th{color:var(--soft);font-size:clamp(13px,1vw,17px)}
+.gmvTable th:first-child{width:11%;text-align:center}
+.gmvTable th:nth-child(2){width:25%}
+.gmvTable td,.gmvTable tbody th{padding-top:clamp(8px,.88vw,16px);line-height:1.3}
+.gmvTable td{font-size:clamp(18px,1.7vw,26px);letter-spacing:-.015em}
+.gmvTable td:nth-child(2){font-size:clamp(23px,2.18vw,36px);font-weight:600;color:var(--lavender);letter-spacing:-.036em}
+#profileList{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.75vw,32px)}
+.profilePair{display:flex;flex-direction:column;overflow:hidden;background:#17161a;border:1px solid var(--rule);padding:clamp(16px,1.82vw,32px);padding-bottom:9px;border-radius:clamp(18px,2vw,32px)}
+.profileFoot,.profileBody{display:flex;align-items:center;justify-content:space-between}
+.profileFoot{margin-top:clamp(16px,1.6vw,26px);border-top:1px solid var(--rule);padding-top:5px}
+.profileBody{flex:1;gap:clamp(16px,1.8vw,30px)}
+.profileBody img{width:34%;aspect-ratio:1;border-radius:14px}
+.profileRows{flex:1;min-width:0}
+.profileRow+.profileRow{border-top:1px solid var(--rule);margin-top:16px;padding-top:16px}
+.userName{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 10px}
+.userName strong{font-size:clamp(16px,1.35vw,23px);font-weight:600;line-height:1.3}
+.userName span{font-size:clamp(12px,.94vw,16px);color:#c1b7d1}
+.profileRow dl{display:grid;grid-template-columns:1fr 1fr .56fr;gap:4px;margin:9px 0 0}
+.profileRow dl div:last-child{text-align:right}
+.profileRow dd{font-size:clamp(17px,1.57vw,26px);line-height:1.25;font-weight:600;margin:3px 0 0}
+.profileRow dt{font-size:clamp(12px,.97vw,16px);color:var(--soft)}
+@media(hover:hover){
+ .sourceRecord:hover,.profilePair:hover{background-color:#1b191f}
+ .sourceRecord:hover .sourceThumb,.profilePair:hover .sourceThumb{transform:scale(1.035)}
+ .sourceRecord:hover .openProof,.profilePair:hover .openProof{color:white}
+}
+
+.pinViews{display:flex;align-items:baseline;gap:1px 9px;flex-wrap:wrap;font-size:clamp(12px,.94vw,16px);color:var(--soft);margin-top:9px}
+.pinViews b{font-weight:500;color:var(--lavender);white-space:nowrap}
+.profileBody img{object-fit:contain;background:transparent;border-color:transparent;aspect-ratio:auto}
+
+@media(max-width:1060px){
+ .profileBody img{width:29%}
+ .profilePair{padding:16px 16px 8px}
+ .sourceRecord{grid-template-columns:31% 1fr}
+ .sourceThumb{max-width:32%}
+}
+@media(max-width:800px){
+ #insights{--sheet:560px}
+ #profileList{grid-template-columns:1fr}
+ .profileBody img{width:35%;max-width:33%}
+ .sourceRecord{display:block;padding-block:18px 24px}
+ .dateColumn{display:flex;gap:10px;margin-bottom:16px}
+ .dateColumn>div{display:flex;align-items:center;justify-content:space-between;flex:1;gap:5px}
+ .dateColumn .openProof{margin:0}
+ .dateColumn .sourceThumb{width:48px;border-radius:8px}
+ .dateColumn h4{font-size:clamp(16px,4.2vw,20px)}
+ .gmvTable th{font-size:clamp(12px,3.3vw,14px)}
+ .gmvTable td{font-size:clamp(15px,4.2vw,19px)}
+ .gmvTable td:nth-child(2){font-size:clamp(18px,5.3vw,24px)}
+ .gmvTable th:first-child{width:8%;text-align:left}
+ .gmvTable th:nth-child(2){width:26%}
+ .gmvTable td,.gmvTable tbody th{padding-top:12px}
+ .gmvTable tbody th{text-align:center!important}
+ .dataNav{gap:clamp(16px,5.2vw,45px)}
+ .dataNav a{font-size:clamp(15px,4vw,18px)}
+ .dataHeading h3{font-size:clamp(21px,5.65vw,25px)}
+ .dataHeading small{font-size:12px}
+ .dataNote{max-width:32em;line-height:1.65}
+ .dataSet+.dataSet{margin-top:24px}
+ .profilePair{padding:16px 16px 6px}
+ .profileRow dd{font-size:clamp(16px,4.35vw,21px)}
+ .profileBody{gap:14px}
+ .profileFoot{margin-top:16px}
+}
+@media(max-width:380px){
+ .dateColumn .sourceThumb{width:39px}
+ .dataHeading small{font-size:11px}
+ .dataNav{gap:14px}.dataNav a{font-size:14px}
+ .profilePair{padding:13px 12px 5px}
+ .profileBody img{max-width:28%}.profileBody{gap:11px}
+ .userName span{font-size:11px}
+ .profileRow dd{font-size:15px}
+ .gmvTable th{font-size:11.5px}.gmvTable td{font-size:14px}
+ .gmvTable td:nth-child(2){font-size:17px}
+ .dateColumn h4{font-size:15px}
+}
+@media(max-width:340px){
+ .dataHeading small{font-size:11px}
+ .gmvTable th{font-size:11px}
+ .gmvTable td{font-size:13px}
+ .gmvTable td:nth-child(2){font-size:16px}
+}
+/* Large evidence photos stay fully visible. Zoom mode scrolls at full detail. */
+#proofbox:is([data-group=gmv],[data-group=accounts]){height:min(952px,94dvh);width:min(94vw,920px)}
+#proofStage:not(.zoomed) #proofView{min-height:0;max-height:100%}
+#proofbox:is([data-group=gmv],[data-group=accounts]) #proofStage:not(.zoomed){display:flex;align-items:center;justify-content:center}
+#proofbox:is([data-group=gmv],[data-group=accounts]) #proofStage:not(.zoomed) #proofView{height:100%}
+#proofbox:is([data-group=gmv],[data-group=accounts]) #proofStage:not(.zoomed) #proofImg{width:100%;height:100%;object-fit:contain;max-height:100%}
+#proofbox:is([data-group=gmv],[data-group=accounts]) #proofReadout{display:none}
+@media(max-width:760px),(max-height:540px){
+ #proofbox:is([data-group=gmv],[data-group=accounts]){width:100vw;height:100dvh}
+}
+@media(max-width:760px) and (min-height:630px) and (orientation:portrait){
+ #proofbox:is([data-group=gmv],[data-group=accounts]) #proofStage{flex:1 1 auto}
+ #proofbox[data-group=gmv] #proofStage:not(.zoomed)+#proofReadout{display:block;padding:12px 5% 8px}
+ #proofbox[data-group=accounts] #proofStage:not(.zoomed)+#proofReadout{display:block;padding:12px 4% 8px}
+ #proofbox[data-group=accounts] #proofReadout div{display:block;border:0;margin:0;padding:0}
+ #proofbox[data-group=accounts] #proofReadout .profileRows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ #proofbox[data-group=accounts] #proofReadout dl{display:grid;margin:6px 0 0;grid-template-columns:1fr 1fr .55fr;gap:2px}
+ #proofbox[data-group=accounts] #proofReadout dt{font-size:11px}
+ #proofbox[data-group=accounts] #proofReadout dd{display:block;font-size:clamp(13px,3.5vw,17px)}
+ #proofbox[data-group=accounts] #proofReadout .userName span{display:block;font-size:12px}
+ #proofbox[data-group=accounts] #proofReadout .userName strong{font-size:15px}
+ #proofbox[data-group=accounts] #proofReadout .dataStamp{padding-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .featureShot img,.sourceThumb{transition:none}
+}
+
+@media(max-width:800px){
+ .userName{display:grid;gap:2px}
+ .pinViews{font-size:12px;column-gap:7px}
+}
+@media(max-width:370px){.pinViews{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.workTabs a:after,.contactPrints img{transition:none}}
+
+/* Opening a deep link should not animate through the intervening video gallery. */
+html:not(.interactive){scroll-behavior:auto}
 </style><link rel="icon" href="star.svg">
-<script defer src="trends.js"></script><script defer src="main.js?v=1229gallery"></script></head>
+<script defer src="trends.js"></script><script defer src="main.js?v=1229insights"></script></head>
 <body>
 <main>
 <section id="top" class="hero">
-<nav aria-label="主导航"><a href="#about">关于我</a><a href="#craft">作品分类</a><a href="#projects">全部作品</a><a href="#insights">店铺数据</a></nav>
+<nav aria-label="主导航"><a href="#about">关于我</a><a href="#craft">作品分类</a><a href="#projects">全部作品</a><a href="#insights">运营数据</a></nav>
 <h1 aria-label="Yan’en Chen"><svg viewBox="0 0 1440 223" aria-hidden="true"><defs><linearGradient id="ink" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#727985"/><stop offset="1" stop-color="#bfced6"/></linearGradient></defs><text textLength="1415" lengthAdjust="spacingAndGlyphs" x="12" y="171" fill="url(#ink)" stroke="url(#ink)" stroke-width="6">YAN’EN CHEN</text></svg></h1>
 <div class="face" aria-hidden="true" style="--preview:url(data:image/webp;base64,UklGRgQKAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSNMFAAABDAVt2zA1f9i7ECJiArJlUvyQkC39bdvORvqU7udNOp6djpczs7Zt27Zt87Nt27Zt27bNRZv3fd48P7RN0o2ICZAU27ZrKxa+LoJpJNDCBq0X7pj8cM7ZDwkRMQGIssfGjRs2bJ7dEhh4/c9e4vOzV0yvARwcpuQsuKJtYU5hs7nXXHPcV3Lwby0i/vcXNYNzWJDKrbq8LYCq8Q//JiLaMBtPa3nj5nFQ2SMFlOOM6Shofr8R0UnD6Y35cu/j3SnmqqwQAap2YOurP+yKdaI9w0GNJD58UAEgFR0BLfe8dsiKiPfwK6yZbRBrrJibTt7QBVBREbBdm7fv+OiRq/41IobTmQzMhkWEH62DEw0RrvnziEZNtvYHLvrlJzaG02ZI63n60Jd/dIOKBmc81hg4sj3ysVCSnPEyt55/7PxvGpOKQGHJVYDTZxpi1Oc3NlGxJ0/ipEeiIJRfnE+OGlpXQHhIPA7cC9e67Y8ZDyeUg1kj4CC3ZWENCr7xdaAi2JSknIQuRasdCkVYXkSAU4tG8Tb7fRMkxzRanq8tw9ByUBjEhoJAqCoAtfvX10GOSWvk+zag9tUROG0BgNxCND83yWwj0/77ZUD7QoQm1OYDRGh5436xkWDZWtZyvoPiOlAoIKfEJdCcz0Ve+dFnZvsaeb7/elOF1TFEq8hdc1AeH/sE60BNuPrzDTkKwSkDQc0yiQ0Vl4rhCGvjer82gChYZqKanz7v1Ogj0UE60cYzngcVjcI5L1ZUfisJzvJDvq+BikJh3pdleFAOmSxcF3hyAygChf4X7sPen36QqDLUcgxUKEKXYQOH9eOPDllmNlli77flUKGKZ6HzOTc/4Wn+jyljbc+6pSdUMEKPhnC+uvQi8YIULRnHWu7ockWMgqGgAxB/7MKv2ZjBWm2aWOPvr1sxHCoIIV4G9LzTud33mE4VlbZk1XJS3jqXggA59RSGXp9/r2hWHdbSFmox/mPxvg0RUhFVXbfLs5y+0XHZa3mieVlNGDgxZ/ZfxmTQIQ7tspaNnVtQp0Ko8lzq+KMfYLwxtcyfPRGvdQIRGjZH49dFM7Ne6XxiT/adPiPPDTOp4sP/P/IN25zbWYyMDJp9GlQgEBa/dmDgFeJx4JMq80kzZsURXGGYvN7pHdHWTo5BdDL+y207VIMCOViRXHq3b5i5ZkXWKsTM2htVG0dwB0d/vuZ3a6zleRuinI183bkqFmp1IimGOVhbJeVo/N+v+qNnIUIqjBVtLDNbimChitROPqn8fQFUCAc7P2LDrDl1F9JWA0+exdMzQyF/02rRvi+SQYRSoa0k5GS6dGAYQkXPYT4f2nb1Qb4oUSTRAE8mY2sj0AzkDKn7Up5AzeP2iVSpgiqlctn/53YcDsIraNjqMf8ytHtUHjR3jOISOXZ4SbjUFXKmmv7Zve9XKeOiref7B2d915EQIVHuB9c1P+Uu9/e/p1mQEm6P6XhzMygCOBjz5uqnJuDn+1PZV0vSer3/LacVt1MkcLDluaeKcNbf+21KtKVSqpG7v9iJFo+UgKKAwvWPqtgf424Qz7LVedmyTTrHP4Pi2+oiIpp2YX6rA/G9aYZyMPIzbXofsfNqosLo3eiwv+CID7/z07BMDX+Hna+i5OiCyNofjYr9ja467wzxrM4qWavlhF+rbr4cTbaAEHHhniZ47s5fp1QnjKlIEbFaPnIf+/L37hg4GSoqt9MMdPv5vjxsk2RTitE8AA2unAY1twIUWUnHQcgBHNwk9wUWrqRsgAMALYeAEHlRXpceUCAVu0+S6Sxbay17chJckOvmDSkgZLGEerYCgSh2s2i2mVnLiXAJILRvhKwgR/WMg0CE08Vqy5yireyCQwChuikIWc5rAQJIYXlCPLbWclISC+ASABTWgJBlQv0YUl30fEfEaCPyZX+4SKVKhawTSnPTwEX+UT+IyH8Xl8NFWrceDsc8SgcFFA+cOrIhoJBe5R4ORMhMLlIdQmaXwgEAVlA4IAoEAADQEwCdASpAAEAAPq1InEomJKMhsfqtsMAViWgAt3mu2V6NE0OdvTDt2eeW9HP/J3zPeRK5o/AeC/lgB7HOXFy9dLozZ6A/NAezB+pqujEt2L3BV+ry0fNAHOyorkefdVlf6KIbIvMt5Z+MpmTdlDqlQ+GL6saq4MdTkpwwMaEmomTfRMH8te0C+LvuhRCDpu+HEAX/JHaemEU21o9MgD6bMMQviGwVAAD+/oe77RcYBDutNY87ngYbtqUuWkHxrpMQnDdlqA6K1rQKn6DM1tnOC4Hve3+dlu1HZse1zcpQLlwbWdffqoe5AgyqG8XuIGVqVdDYpWtYvOipdARtxl2z13K65cEzxr7L6iJxAgzio/xmrtkuqTlcJxK7cO7B2XbGpQOf6EF1RqkdBkUTbMD/6QkK/TLpCYhqY75YPXeBBFHVDYB+xCvByzeZFgXhKNWy/xJLW1VumGp+dSpToaLT6wLGVwXHuC/y5AQH2YwrZcZsrTvl9iLhyeLR9q+c7dc3VLgTf2bQUs7Vn/G8XP8Yqi17RL4A3dLfnv0mZ308+AldMT+D19zZFFEPtc6nb50bxdI83VtiSV8C37Rr3iB9MDTRj/OUgUIUQbRrE5P8AeYk3GEh/EzFz4QN1SywSnVV7Z47zWlA9gJPw4HxZ7rjO16fWgIfDVBK0RJTIZVkkr0TfdlMj7OsHVmdmEwJdWRZ3OGPIBj3x/Qca2wKcE8FLTyqb4HXBO3Jr4LRFpVDR8177CN09npFMXL7TJ2yNDTR5TwPq+dp2BGDtOb3AIfz0gYnG0EVY1o/gy0fO19HNsPA13mJuiGfDfuzy90fqT8QVIJ5W7/r3JWIJ3nbmhznpVEK/xhHfaecHyBNEfNq82ldQevehOLo39mzuL4PyOPLWCirUc2hyeUAXvFctDOzG3TseVLR5s9UiopWX08D9OvJ+nE4wfEjfXAQ5YNvE1Xbw978ysnhO57e+nSXPrs/ijss1B8EyBUhl0fZJAO8hAqjFy59+xHMbFrvfixJlmvvC8gbQbp/qGCVZplLeg7vYFensuKXRM+/PHIkuLXqp+NDzaDuwEqqPyx3uOVs2UbW0JoRk9bledqnrr2hv9PKBu1o8fzzQPFFfyCV7lpLsfkCdW/0heyHgj+oLrD0/fIayW/6d7V0vpMlbAsq1QiZXWU0YUqFEgZa7SNau4pouXnUFz7Sn3MEa0dU1b27qGvRwc2x8CmPQYyZwh0N4UbxhGxOE2E9n6SDgyZGbnHMljRMpQ9mXDwObNq9pFgbu1/BunonJSl/+2LkCjknjT7EPUsOZeD3sqR0bYu+f0zQyhZQPbWpf0uYjlfZoa1v7rr0YwMaijbekDtaM1wz/g9tlcLESHTjq1aQAA==)"><picture><source media="(min-width:901px)" srcset="portrait.webp"><img alt="" src="face.webp"  fetchpriority="high" width="760" height="760" draggable="false"></picture><i></i></div>
 <div class="heroFoot"><div><strong>陈彦恩</strong><p class="role">TK内容运营编导</p></div>
@@ -394,7 +569,7 @@ dialog::backdrop{background:#040405ed;backdrop-filter:blur(18px)}.bar{padding:0 
 <section id="craft" aria-labelledby="directionsTitle">
  <h2 id="directionsTitle">COLLECTIONS</h2>
  <div class="gateways"></div>
- <a class="insightJump" href="#insights">店铺数据复盘 <span>查看报表 ↘</span></a>
+ <a class="insightJump" href="#insights">账号与店铺数据 <span>查看报表 ↘</span></a>
 </section>
 <section id="projects" aria-labelledby="projectsTitle">
  <span class="workRoute" id="live"></span><span class="workRoute" id="ai"></span>
@@ -403,7 +578,28 @@ dialog::backdrop{background:#040405ed;backdrop-filter:blur(18px)}.bar{padding:0 
  <div class="workTabs" role="navigation" aria-label="按制作方式浏览"></div>
  <div class="stack" id="collectionGrid"></div>
 </section>
-<section id="insights"><h2>INSIGHTS</h2><p>店铺经营数据</p><small>涨跌幅按前一等长时段计算</small><div id="charts"></div></section>
+<section id="insights" aria-labelledby="insightsTitle">
+ <h2 id="insightsTitle">INSIGHTS</h2>
+ <div class="dataNav" role="navigation" aria-label="运营数据导航">
+  <a href="#gmv" aria-current="location">账号 GMV</a>
+  <a href="#accounts">账号主页</a>
+  <a href="#stores">店铺数据</a>
+ </div>
+ <section class="dataSet" id="gmv" aria-labelledby="gmvTitle">
+  <div class="dataHeading"><h3 id="gmvTitle">账号归因 GMV</h3><small>2026 年 · GMT−8</small></div>
+  <p class="dataNote">每行一个账号，位置对应当期照片中的手机。</p>
+  <div id="gmvList"></div>
+  <small class="dataStamp">© 仅限用以陈彦恩作品集</small>
+ </section>
+ <section class="dataSet" id="accounts" aria-labelledby="accountsTitle">
+  <div class="dataHeading"><h3 id="accountsTitle">账号主页</h3></div>
+  <div id="profileList"></div>
+ </section>
+ <section class="dataSet" id="stores" aria-labelledby="storesTitle">
+  <div class="dataHeading"><h3 id="storesTitle">店铺经营数据</h3><small>与上一个等长时段对比</small></div>
+  <div id="charts"></div>
+ </section>
+</section>
 </main>
 <footer><span>© 陈彦恩　作品仅供展示</span><a href="#top">回到顶部 ↑</a></footer>
 <dialog aria-label="作品放映"><div class="bar"><div><strong id="caption"></strong><small id="meta"></small></div><button type="button" id="quality" hidden>流畅</button><button id="close" aria-label="关闭播放器">×</button></div>
