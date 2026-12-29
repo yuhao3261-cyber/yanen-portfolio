@@ -6,30 +6,52 @@ const works=[
 ];
 const sets=[['时装变奏','换装与节拍',[7,9,8,10]],['家居实演','安装与使用',[1,4,6,3,5]],['街头与节日','配饰与礼物',[0,2]]];
 const order=sets.flatMap(s=>s[2]),pad=v=>String(v).padStart(2,'0');
-const still=id=>'<img loading="lazy" decoding="async" draggable="false" alt="" data-src="lite/'+id+'.webp" style="--y:'+works[id][2]+'%">';
+const still=id=>'<img loading="lazy" decoding="async" draggable="false" alt="" data-src="lite/'+id+'.webp?v=1229w" style="--y:'+works[id][2]+'%">';
 const film=id=>'<button class="film" data-film="'+id+'">'+still(id)+'<strong>'+works[id][0]+'<small>▶　00:'+pad(works[id][1])+'</small></strong></button>';
 $('.stack').innerHTML=sets.map(([title,sub,ids],i)=>'<article class="project" id="p'+(i+1)+'" style="--n:'+i+';--count:'+ids.length+'"><div class="head"><b>0'+(i+1)+'</b><div><h3>'+title+'</h3><p>'+sub+'　/　'+ids.length+' 支</p></div><button data-film="'+ids[0]+'">播放本组 ↗</button></div><div class="films">'+ids.map(film).join('')+'</div></article>').join('');
 $$('.track').forEach((el,i)=>{
  const ids=i?[1,6,5,3,4,2]:[8,7,0,9,10];
  el.innerHTML=ids.concat(ids).map((id,j)=>'<button data-film="'+id+'" '+(j>=ids.length?'aria-hidden="true" tabindex="-1"':'')+'>'+still(id)+'<span>▶　'+works[id][0]+'</span></button>').join('');
 });
-const shopMetrics = [
-  ['S$50,•••', '1,5••', '1,4••'],
-  ['RM94,•••', '1,2••', '1,1••'],
-  ['S$43,•••', '1,3••', '1,3••'],
-  ['S$57,•••', '1,7••', '1,7••']
+// One row per source panel, in the same order as the original chart traces.
+// Values and changes are transcribed from the dashboard, never inferred from the curves.
+const reports = [
+ {month:9,period:'9月1日–30日',previous:'8月2日–31日',unit:'新加坡元',
+  gmv:'S$50,003.32',items:'1,533',sku:'1,461',orders:'1,381',changes:[12.94,22.64,22.67,19.98]},
+ {month:9,period:'9月1日–30日',previous:'8月2日–31日',unit:'马来西亚林吉特',
+  gmv:'RM94,140.20',items:'1,229',sku:'1,189',orders:'1,080',changes:[12.68,10.22,10.19,18.55]},
+ {month:10,period:'10月1日–31日',previous:'8月31日–9月30日',unit:'新加坡元',
+  gmv:'S$43,469.71',items:'1,390',sku:'1,325',orders:'1,293',changes:[-15.1,-11.18,-11.25,-8.43]},
+ {month:11,period:'11月1日–30日',previous:'10月2日–31日',unit:'新加坡元',
+  gmv:'S$57,936.19',items:'1,767',sku:'1,739',orders:'1,666',changes:[35.92,30.21,34.49,32.12]}
 ];
-$('#charts').innerHTML=curves.map((pair,k)=>{
-  const [gmv,items,sku]=shopMetrics[k];
-  const plot=pair.map((s,i)=>'<polyline fill="none" stroke-linejoin="round" stroke="'+(i?'#71cedf':'#b984ff')+'" stroke-width="2.2" points="'+s.map((y,j)=>j*4+','+y).join(' ')+'"/>').join('');
-  return `<article class="graph"><div>店铺 <i class="mask" aria-label="店名已打码"></i><small>趋势片段 0${k+1}</small></div>
-    <dl class="numbers">
-      <div><dt>成交额</dt><dd>${gmv}</dd></div>
-      <div><dt>成交件数</dt><dd>${items}</dd></div>
-      <div><dt>SKU 订单数</dt><dd>${sku}</dd></div>
-    </dl>
-    <svg viewBox="0 -8 564 130" role="img" aria-label="青色为成交额，紫色为成交件数">${plot}</svg>
-    <button type="button" class="openProof" data-report="${k}" aria-haspopup="dialog" aria-controls="proofbox" aria-label="查看趋势片段 0${k+1} 的后台截图">查看后台截图 <span aria-hidden="true">↗</span></button></article>`
+function variation(num){
+ const up=num>=0;
+ return '<span class="change '+(up?'up':'down')+'"><span aria-hidden="true">'+(up?'↑':'↓')+'</span><span class="srOnly">'+(up?'上升':'下降')+'</span>'+Math.abs(num)+'%</span>'
+}
+function chartPath(series){
+ return series.map((y,i)=>(i?'L':'M')+(i*564/(series.length-1)).toFixed(1)+' '+y).join(' ')
+}
+$('#charts').innerHTML=reports.map((r,k)=>{
+ const [itemLine,gmvLine]=curves[k].map(chartPath);
+ const title='2026 年 '+r.month+' 月';
+ const labels=['成交件数','SKU 订单数','订单数'];
+ return `<article class="graph">
+   <div class="reportBar">
+    <h3><time datetime="2026-${pad(r.month)}">${title}</time><small>${r.unit==='新加坡元'?'SGD':'MYR'}</small></h3>
+    <button type="button" class="openProof" data-report="${k}" aria-haspopup="dialog" aria-controls="proofbox" aria-label="查看${title}${r.unit}报表">查看报表 <span aria-hidden="true">↗</span></button>
+   </div>
+   <div class="amount">
+    <header><span class="axis sales">成交额（GMV）</span><small class="dataStamp">© 仅限用以陈彦恩作品集</small></header>
+    <div><strong>${r.gmv}</strong>${variation(r.changes[0])}</div>
+   </div>
+   <svg class="trend" viewBox="0 0 564 114" preserveAspectRatio="none" role="img" aria-label="${r.period}每日趋势，青色为成交额，紫色为成交件数">
+    <path class="rules" d="M0 4H564M0 40H564M0 76H564M0 112H564"/>
+    <path d="${itemLine}" stroke="var(--pieces)"/>
+    <path d="${gmvLine}" stroke="var(--sales)"/>
+   </svg>
+   <dl class="numbers">${[r.items,r.sku,r.orders].map((value,i)=>`<div><dt${i===0?' class="axis pieces"':''}>${labels[i]}</dt><dd>${value}${variation(r.changes[i+1])}</dd></div>`).join('')}</dl>
+ </article>`
 }).join('');
 const modal=$('dialog'),stage=$('#screen');
 let group=order,index=0,playingSeries=false;
@@ -39,15 +61,29 @@ function setZoom(on){
  zoom=on;
  proofStage.classList.toggle('zoomed',on);
  proofView.setAttribute('aria-label',on?'缩小截图':'放大截图');
- $('#proofZoom').textContent=on?'恢复原图大小':'放大查看';
- proofStage.scrollTo(on?(proofStage.scrollWidth-proofStage.clientWidth)/2:0,0)
+ $('#proofZoom').textContent=on?'显示全图':'放大查看';
+ proofStage.scrollTo(0,0)
 }
 function viewReport(k){
- report=(k+curves.length)%curves.length;
- const n=pad(report+1);
- $('#proofNum').textContent='趋势片段 '+n+' / '+pad(curves.length)+'　已打码';
- proofImg.alt='店铺报表 '+n+'，敏感信息已遮挡';
- proofImg.src='proof/report-'+(report+1)+'.png';
+ report=(k+reports.length)%reports.length;
+ const r=reports[report];
+ $('#proofTitle').textContent='2026 年 '+r.month+' 月 · '+r.unit;
+ $('#proofNum').textContent=pad(report+1)+' / '+pad(reports.length)+'　对比 '+r.previous;
+ const labels=['成交额','成交件数','SKU 订单数','订单数'];
+ const rows=[r.gmv,r.items,r.sku,r.orders].map((val,i)=>'<div><dt>'+labels[i]+'</dt><dd>'+val+variation(r.changes[i])+'</dd></div>');
+ $('#proofReadout').innerHTML='<small class="dataStamp">© 仅限用以陈彦恩作品集</small><dl>'+rows.join('')+'</dl>';
+ proofImg.alt=r.period+'店铺报表，成交额 '+r.gmv+'，成交 '+r.items+' 件，SKU 订单 '+r.sku+'，订单 '+r.orders;
+ const file='proof/report-'+(report+1)+'.png?v=1229w';
+ const loading=$('#proofStatus');
+ proofImg.style.visibility='hidden';
+ proofImg.width=report===0?657:991;
+ proofImg.height=report===0?298:454;
+ loading.hidden=false;loading.disabled=true;loading.textContent='正在加载报表…';
+ proofImg.onload=()=>{if(proofImg.naturalWidth){proofImg.style.visibility='visible';loading.hidden=true}};
+ proofImg.onerror=()=>{loading.disabled=false;loading.textContent='加载失败，点此重试'};
+ loading.onclick=()=>viewReport(report);
+ proofImg.src=file;
+ if(proofImg.complete&&proofImg.naturalWidth)proofImg.onload();
  setZoom(false)
 }
 for(const b of $$('.openProof'))b.onclick=()=>{
@@ -75,7 +111,7 @@ function play(i){
  unload();index=(i+group.length)%group.length;
  let id=group[index];
  $('#caption').textContent=works[id][0];$('#meta').textContent=sets.find(s=>s[2].includes(id))[0]+'　'+pad(index+1)+' / '+pad(group.length);
- mountFilm(stage,id,'lite/'+id+'.webp',()=>{if(playingSeries&&index+1<group.length)play(index+1)})
+ mountFilm(stage,id,'lite/'+id+'.webp?v=1229w',()=>{if(playingSeries&&index+1<group.length)play(index+1)})
 }
 document.addEventListener('click',e=>{
  let trigger=e.target.closest('[data-film]');if(!trigger)return;
@@ -110,16 +146,13 @@ if(portrait.complete&&portrait.naturalWidth)markReady();else portrait.onload=mar
 let pause=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function toggle(){document.documentElement.classList.toggle('paused',pause);let m=$('.motion');m.title=pause?'启用动效':'暂停动效';m.setAttribute('aria-label',m.title);m.textContent=pause?'▶':'Ⅱ'}
 toggle();$('.motion').onclick=()=>{pause=!pause;toggle();renderPage()};
-const reveal=$('.reveal');if(!compact)for(let t of [...reveal.childNodes])if(t.nodeType===3)t.replaceWith(...Array.from(t.textContent,txt=>{let n=document.createElement('span');n.textContent=txt;return n}));
-const letters=$$('.reveal span'),hero=$('.hero'),face=$('.face'),about=$('#about');
+const hero=$('.hero'),face=$('.face'),about=$('#about');
 let hx=0,hy=0,tx=0,ty=0,shown=true,aboutShown=false;
 hero.addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/hero.clientHeight-.5});hero.onpointerleave=()=>{tx=ty=0};
 function renderPage(){
  if(compact)return;
  const r=about.getBoundingClientRect(),h=innerHeight;
  shown=scrollY<hero.offsetHeight;aboutShown=r.top<h&&r.bottom>0;
- let a=pause?1.3:(h*.93-r.top-r.height*.39)/(h*.44);
- if(aboutShown||!reveal.dataset.init){reveal.dataset.init='1';letters.forEach((s,i)=>s.style.opacity=Math.min(1,Math.max(.16,(a-i/letters.length)*5)));}
  if(pause)face.style.transform='none'
 }
 addEventListener('scroll',renderPage,{passive:true});addEventListener('resize',renderPage);renderPage();
@@ -161,7 +194,7 @@ let preferLite=isHandheld.matches||network?.saveData||/2g|3g/.test(network?.effe
 const variants=new Set(["0", "1", "10", "2", "3", "4", "5", "6", "7", "8", "9"]);
 let standby=null;
 function sourceFor(id,lite){
- return lite&&variants.has(String(id))?'lite/'+id+'.mp4':('media/'+id+'.mp4')
+ return lite&&variants.has(String(id))?'lite/'+id+'.mp4?v=1229w':('media/'+id+'.mp4?v=1229w')
 }
 function warmFeature(){
  if(!isHandheld.matches||document.hidden||scrollY>innerHeight*.6||location.hash||network?.saveData||/2g|3g/.test(network?.effectiveType)||document.querySelector('dialog[open]'))return;
